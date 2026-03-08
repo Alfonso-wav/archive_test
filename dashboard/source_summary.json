@@ -1,10 +1,10 @@
 [
   {
-    "source_name": "OKDiario",
-    "total_links_found": 192,
+    "source_name": "Corriere della Sera",
+    "total_links_found": 20,
     "articles_scraped": 1,
-    "articles_successful": 0,
-    "success": false,
-    "error": "No se pudo obtener el artículo (archive.is bloqueado / sin snapshot, Wayback sin resultado)"
+    "articles_successful": 1,
+    "success": true,
+    "error": null
   }
 ]

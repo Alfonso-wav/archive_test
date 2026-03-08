@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "source_name": "Corriere della Sera",
+    "min_chars": 42506,
+    "mean_chars": 42506,
+    "max_chars": 42506,
+    "n_articles": 1
+  }
+]

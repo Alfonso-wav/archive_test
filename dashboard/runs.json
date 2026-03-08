@@ -978,5 +978,166 @@
     "sources_ok": 0,
     "total_links": 192,
     "total_articles_ok": 0
+  },
+  {
+    "scraped_at": "2026-03-08T20:50:01.107527+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 11,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T20:58:55.587981+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 11,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T20:59:02.288510+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 70,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T20:59:09.336685+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 21,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T20:59:22.020670+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 24,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:00:04.419967+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 50,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:00:11.570028+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 19,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:00:18.690472+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 20,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:01:08.100520+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 35,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:02:02.939158+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 1,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:02:16.446455+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 57,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:02:27.159663+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 208,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:08:00.244065+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 11,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:08:06.910106+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 1,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:08:13.702361+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 57,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:08:20.322632+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 208,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:38:32.101522+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 11,
+    "total_articles_ok": 10
+  },
+  {
+    "scraped_at": "2026-03-08T21:49:48.967522+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 11,
+    "total_articles_ok": 3
+  },
+  {
+    "scraped_at": "2026-03-08T21:51:02.586996+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 11,
+    "total_articles_ok": 3
+  },
+  {
+    "scraped_at": "2026-03-08T21:53:20.649677+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 11,
+    "total_articles_ok": 3
+  },
+  {
+    "scraped_at": "2026-03-08T21:54:39.544547+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 20,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:58:48.764682+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 20,
+    "total_articles_ok": 1
+  },
+  {
+    "scraped_at": "2026-03-08T21:59:23.421105+00:00",
+    "n_sources": 1,
+    "sources_ok": 1,
+    "total_links": 20,
+    "total_articles_ok": 1
   }
 ]

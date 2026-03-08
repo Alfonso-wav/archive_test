@@ -45,6 +45,7 @@ DASHBOARD_DIR = Path(__file__).parent / "dashboard"
 
 # Guard against concurrent scraper runs
 _scraper_lock = threading.Lock()
+_cancel_event = threading.Event()
 
 
 # ── SSE Log Handler ──────────────────────────────────────────────
@@ -76,6 +77,8 @@ class DashboardHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/sources":
             self._handle_sources()
+        elif self.path == "/api/refresh":
+            self._handle_refresh()
         else:
             super().do_GET()
 
@@ -85,6 +88,8 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             self._handle_run()
         elif parsed.path == "/api/run/stream":
             self._handle_run_stream()
+        elif parsed.path == "/api/run/cancel":
+            self._handle_cancel()
         else:
             self._json_response({"error": "Not found"}, HTTPStatus.NOT_FOUND)
 
@@ -101,6 +106,18 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         sources = load_sources()
         data = [{"name": s["name"], "url": s["url"], "language": s["language"]} for s in sources]
         self._json_response(data)
+
+    def _handle_refresh(self):
+        """GET /api/refresh → regenerate dashboard JSON from latest CSVs."""
+        try:
+            self._refresh_dashboard_json(results=None)
+            self._json_response({"status": "ok", "message": "Dashboard JSON actualizado"})
+        except Exception as exc:
+            logger.exception("Error en /api/refresh")
+            self._json_response(
+                {"status": "error", "message": str(exc)},
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+            )
 
     def _handle_run(self):
         """POST /api/run → execute scraper and return summary.
@@ -202,6 +219,14 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         finally:
             _scraper_lock.release()
 
+    def _handle_cancel(self):
+        """POST /api/run/cancel → cancela la ejecución en curso."""
+        if _scraper_lock.locked():
+            _cancel_event.set()
+            self._json_response({"status": "ok", "message": "Cancelación solicitada."})
+        else:
+            self._json_response({"status": "noop", "message": "No hay ejecución en curso."})
+
     def _handle_run_stream(self):
         """POST /api/run/stream → SSE stream con logs en tiempo real.
 
@@ -259,12 +284,15 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             else:
                 sources = all_sources
 
-            # Send SSE headers
+            # Send SSE headers — close connection when handler returns
+            # so the browser's ReadableStream gets 'done'
+            self.close_connection = True
+            _cancel_event.clear()
             self.send_response(HTTPStatus.OK)
             self._cors_headers()
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
-            self.send_header("Connection", "keep-alive")
+            self.send_header("Connection", "close")
             self.send_header("X-Accel-Buffering", "no")
             self.end_headers()
 
@@ -288,7 +316,13 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             })
 
             results = []
+            cancelled = False
             for idx, src in enumerate(sources, 1):
+                if _cancel_event.is_set():
+                    cancelled = True
+                    self._sse_event("cancelled", {"message": "Ejecución cancelada por el usuario."})
+                    break
+
                 self._sse_event("source_start", {
                     "index": idx,
                     "total": total,
@@ -332,14 +366,15 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                     })
 
             # Save results
-            self._sse_event("phase", {
-                "phase": "save",
-                "source": "",
-                "message": "Guardando resultados en CSV y actualizando dashboard...",
-            })
+            if not cancelled:
+                self._sse_event("phase", {
+                    "phase": "save",
+                    "source": "",
+                    "message": "Guardando resultados en CSV y actualizando dashboard...",
+                })
 
             saved = {}
-            if results:
+            if results and not cancelled:
                 saved = save_results(results)
                 self._refresh_dashboard_json(results)
 
@@ -347,7 +382,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
 
             # Build final summary
             summary = {
-                "status": "ok",
+                "status": "cancelled" if cancelled else "ok",
                 "sources_total": len(sources),
                 "sources_ok": sum(1 for r in results if r.success),
                 "articles_total": sum(len(r.articles) for r in results),
@@ -393,27 +428,51 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             if not processed.exists():
                 return
 
-            # source_summary from latest pages CSV
             pages_files = sorted(processed.glob("pages_*.csv"))
             articles_files = sorted(processed.glob("articles_*.csv"))
 
+            # ── source_summary: latest row per source across ALL runs ──
             if pages_files:
-                df_pages = pl.read_csv(pages_files[-1])
-                cols_available = df_pages.columns
+                all_pages = pl.concat(
+                    [pl.read_csv(f) for f in pages_files], how="diagonal"
+                )
+                # Keep most recent entry per source_name
+                if "scraped_at" in all_pages.columns:
+                    df_latest = (
+                        all_pages
+                        .sort("scraped_at", descending=True)
+                        .unique(subset=["source_name"], keep="first")
+                        .sort("source_name")
+                    )
+                else:
+                    df_latest = all_pages.unique(subset=["source_name"], keep="last")
+
                 wanted = ["source_name", "total_links_found", "articles_scraped",
                           "articles_successful", "success", "error"]
-                select = [c for c in wanted if c in cols_available]
-                source_summary = df_pages.select(select).to_dicts()
+                select = [c for c in wanted if c in df_latest.columns]
+                source_summary = df_latest.select(select).to_dicts()
                 (DASHBOARD_DIR / "source_summary.json").write_text(
                     json.dumps(source_summary, ensure_ascii=False, indent=2), encoding="utf-8"
                 )
 
+            # ── articles_detail & text_stats: ALL articles, deduplicated ──
             if articles_files:
-                df_articles = pl.read_csv(articles_files[-1])
+                all_articles = pl.concat(
+                    [pl.read_csv(f) for f in articles_files], how="diagonal"
+                )
+                # Deduplicate: keep latest scrape per article URL
+                if "scraped_at" in all_articles.columns and "original_url" in all_articles.columns:
+                    all_articles = (
+                        all_articles
+                        .sort("scraped_at", descending=True)
+                        .unique(subset=["original_url"], keep="first")
+                        .sort("source_name", "scraped_at", descending=[False, True])
+                    )
+
                 # text_stats
-                if "full_text_length" in df_articles.columns and "success" in df_articles.columns:
+                if "full_text_length" in all_articles.columns and "success" in all_articles.columns:
                     text_stats = (
-                        df_articles
+                        all_articles
                         .filter(pl.col("success") == True)  # noqa: E712
                         .group_by("source_name")
                         .agg(
@@ -430,21 +489,21 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                     )
 
                 # articles_detail
-                exclude = {"full_text", "raw_html"}
-                keep = [c for c in df_articles.columns if c not in exclude]
-                articles_detail = df_articles.select(keep).to_dicts()
+                exclude = {"raw_html"}
+                keep = [c for c in all_articles.columns if c not in exclude]
+                articles_detail = all_articles.select(keep).to_dicts()
                 (DASHBOARD_DIR / "articles_detail.json").write_text(
                     json.dumps(articles_detail, ensure_ascii=False, indent=2), encoding="utf-8"
                 )
 
-            # runs (historical)
+            # ── runs (historical) ──
             if pages_files:
-                all_pages = pl.concat(
+                all_pages_hist = pl.concat(
                     [pl.read_csv(f) for f in pages_files], how="diagonal"
                 )
-                if "scraped_at" in all_pages.columns:
+                if "scraped_at" in all_pages_hist.columns:
                     runs = (
-                        all_pages
+                        all_pages_hist
                         .group_by("scraped_at")
                         .agg(
                             pl.col("source_name").count().alias("n_sources"),
