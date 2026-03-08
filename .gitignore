@@ -1,0 +1,18 @@
+# Datos de navegador persistente (cookies Playwright)
+.browser_data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Datos generados
+data/raw/
+data/processed/
+
+# Archivos temporales / debug
+debug_*.html
+debug_*.py
+test_output.txt
+*.log

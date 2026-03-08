@@ -1,0 +1,23 @@
+[project]
+name = "archive-test"
+version = "0.2.0"
+description = "Scraper de noticias internacionales via Jina Reader API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ipykernel>=7.2.0",
+    "pandas>=2.3.3",
+    "polars>=1.38.1",
+    "python-dateutil>=2.9.0.post0",
+    "requests>=2.32.0",
+]
+
+[project.scripts]
+archive-scraper = "main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "requests>=2.32.5",
+]
+

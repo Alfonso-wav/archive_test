@@ -1,0 +1,43 @@
+# Version control
+.git
+.gitignore
+
+# Browser data (Playwright persistent context)
+.browser_data/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Virtual envs
+.venv/
+venv/
+.uv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Notebooks outputs
+notebooks/.ipynb_checkpoints/
+
+# Test artifacts
+test_output.txt
+tests/__pycache__/
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Claude
+.claude/

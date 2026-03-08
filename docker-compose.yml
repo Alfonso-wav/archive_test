@@ -1,0 +1,46 @@
+# docker-compose.yml — Archive Scraper
+# Uso:
+#   docker compose up --build         # Construir y lanzar
+#   docker compose up -d              # En background
+#   docker compose down               # Parar y limpiar
+#   docker compose logs -f backend    # Ver logs del backend
+
+services:
+  # ── Backend: API + Scraper ─────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: archive-backend
+    ports:
+      - "8787:8787"
+    volumes:
+      # Persistir datos scrapeados entre restarts
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONIOENCODING=utf-8
+      - JINA_API_KEY=${JINA_API_KEY:-}
+      - JINA_REQUEST_DELAY=${JINA_REQUEST_DELAY:-3}
+    restart: unless-stopped
+    networks:
+      - archive-net
+
+  # ── Frontend: Nginx + Dashboard estático ───────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: archive-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - archive-net
+
+networks:
+  archive-net:
+    driver: bridge

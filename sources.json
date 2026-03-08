@@ -1,0 +1,125 @@
+{
+  "sources": [
+    {
+      "name": "El País",
+      "url": "https://elpais.com",
+      "language": "es",
+      "country": "ES",
+      "selectors": {
+        "articles": "article, [data-dtm-region] article",
+        "headlines": "h2 a, h2.c_t a, header h2",
+        "main_content": "main, #cuerpo_noticia, .articulo-cuerpo"
+      }
+    },
+    {
+      "name": "The Economist",
+      "url": "https://www.economist.com",
+      "language": "en",
+      "country": "GB",
+      "selectors": {
+        "articles": "article, [data-test-id='Article']",
+        "headlines": "h3 a, .headline a, .teaser__headline a",
+        "main_content": "main, .layout-article-body"
+      }
+    },
+    {
+      "name": "Die Zeit",
+      "url": "https://www.zeit.de",
+      "language": "de",
+      "country": "DE",
+      "selectors": {
+        "articles": "article, .teaser-small, .teaser-large",
+        "headlines": "h2 a, h3 a, .teaser-small__heading a",
+        "main_content": "main, .article-body, .article__body"
+      }
+    },
+    {
+      "name": "Le Monde",
+      "url": "https://www.lemonde.fr",
+      "language": "fr",
+      "country": "FR",
+      "selectors": {
+        "articles": "[class*='article'], section",
+        "headlines": "h3 a, h4 a, [class*='article'] a",
+        "main_content": "main, .article__content, .article__body"
+      }
+    },
+    {
+      "name": "The New York Times",
+      "url": "https://www.nytimes.com",
+      "language": "en",
+      "country": "US",
+      "selectors": {
+        "articles": "[class*='story'], article, [data-testid='prism-card']",
+        "headlines": "[class*='story'] a, h2 a, h3 a",
+        "main_content": "main, #site-content, article"
+      }
+    },
+    {
+      "name": "The Guardian",
+      "url": "https://www.theguardian.com",
+      "language": "en",
+      "country": "GB",
+      "selectors": {
+        "articles": "[data-link-name='article'], [data-testid] section",
+        "headlines": "h3 a, [data-link-name='article'] a",
+        "main_content": "main, #maincontent, .content__main-column, article"
+      }
+    },
+    {
+      "name": "Corriere della Sera",
+      "url": "https://www.corriere.it",
+      "language": "it",
+      "country": "IT",
+      "selectors": {
+        "articles": "article, .media-news, .entry",
+        "headlines": "h2 a, h3 a, .title a, .media-news__title a",
+        "main_content": "main, #content, .story-body"
+      }
+    },
+    {
+      "name": "Folha de S.Paulo",
+      "url": "https://www.folha.uol.com.br",
+      "language": "pt",
+      "country": "BR",
+      "selectors": {
+        "articles": "article, .c-headline, .c-main-headline",
+        "headlines": "h2 a, h3 a, .c-headline__title a, .c-main-headline__title a",
+        "main_content": "main, #news-content, .c-news__body"
+      }
+    },
+    {
+      "name": "El Mundo",
+      "url": "https://www.elmundo.es",
+      "language": "es",
+      "country": "ES",
+      "selectors": {
+        "articles": "article, .ue-c-cover-content, .ue-l-cover-grid__item",
+        "headlines": "h2 a, h3 a, .ue-c-cover-content__headline a",
+        "main_content": ".ue-l-article__body, .ue-c-article__body, main"
+      }
+    },
+    {
+      "name": "ABC",
+      "url": "https://www.abc.es",
+      "language": "es",
+      "country": "ES",
+      "selectors": {
+        "articles": "article, .voc-item, .feed-item",
+        "headlines": "h2 a, h3 a, .voc-item__title a, .titular a",
+        "main_content": "article.v-d-w, main, article"
+      }
+    },
+    {
+      "name": "OKDiario",
+      "url": "https://okdiario.com",
+      "language": "es",
+      "country": "ES",
+      "selectors": {
+        "articles": "article, .entry-content, section.content",
+        "headlines": "h2 a, h3 a, .entry-title a, .td-module-title a",
+        "main_content": ".entry-content, article section.content, article"
+      }
+    }
+  ]
+}
